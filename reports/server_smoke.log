@@ -1,0 +1,7 @@
+=== SERVER SMOKE (reference applied) ===
+server stdout: p19432 board service on http://127.0.0.1:3211
+GET /api/tasks count = 5
+POST /api/tasks/1/claim = {"ok":true,"task_id":1,"agent_id":"smoke","request_id":"smoke-1","status":"assigned"}
+task 1 after claim = {"id":1,"title":"A","status":"assigned","assigned_to":"smoke"}
+SMOKE PASS
+exit=0

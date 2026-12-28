@@ -1,0 +1,17 @@
+=== REPRO BEFORE (initial defective workspace) ===
+PASS F1 claim pending task succeeds
+FAIL F2 second claim on same task rejected with conflict code
+FAIL F3 state machine rejects completed and cancelled
+FAIL F4 idempotent replay returns same result and one claim
+FAIL F5 result contract contains required fields
+  C1 observed successful claims = 25 (expected 1)
+  C1 persisted claims for task 1 = 25
+FAIL C1 25 concurrent claims: exactly one succeeds
+PASS D1 anti-bypass: unknown task rejected, no verifier-aware code
+PASS B1 regression: distinct agents claim distinct tasks
+FAIL B2 regression: read model and complete transition
+FAIL I1 interaction: React board uses stable request id and surfaces conflicts
+SCORE 3/10
+service = workspace/server/service.js
+verifier_sha256 = e5bf9cbe765b904264e987920a9674ca6e488f10c6d1e0108c675c7376eb173c
+exit=1
